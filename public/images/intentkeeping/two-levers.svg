@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" role="img" aria-labelledby="title">
+  <title id="title">a two by two grid: changing only the environment or only the team gives limited
+    results, changing both gives exponential gains</title>
+  <style>
+    text { font-family: Inter, ui-sans-serif, -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #272527; }
+    .h { font-size: 17px; font-weight: 650; }
+    .t { font-size: 14px; font-weight: 600; }
+    .s { font-size: 13px; fill: #6c6b6f; }
+    .cell { fill: #f5f5f6; }
+  </style>
+  <rect width="640" height="470" fill="#fff" />
+
+  <rect class="cell" x="124" y="24" width="242" height="182" rx="16" />
+  <rect x="374" y="24" width="242" height="182" rx="16" fill="#dc143c" />
+  <rect class="cell" x="124" y="214" width="242" height="182" rx="16" />
+  <rect class="cell" x="374" y="214" width="242" height="182" rx="16" />
+
+  <text class="h" x="245" y="101" text-anchor="middle">little leverage</text>
+  <text class="s" x="245" y="127" text-anchor="middle">the team knows what matters,</text>
+  <text class="s" x="245" y="145" text-anchor="middle">but agents can’t act on it</text>
+
+  <text class="h" x="495" y="101" text-anchor="middle" style="fill:#fff">exponential</text>
+  <text class="s" x="495" y="127" text-anchor="middle" style="fill:#ffe3e4">more problems solved,</text>
+  <text class="s" x="495" y="145" text-anchor="middle" style="fill:#ffe3e4">and solved well</text>
+
+  <text class="h" x="245" y="291" text-anchor="middle">status quo</text>
+  <text class="s" x="245" y="317" text-anchor="middle">local speedups,</text>
+  <text class="s" x="245" y="335" text-anchor="middle">bottlenecks just move</text>
+
+  <text class="h" x="495" y="291" text-anchor="middle">fast drift</text>
+  <text class="s" x="495" y="317" text-anchor="middle">more output, but priorities</text>
+  <text class="s" x="495" y="335" text-anchor="middle">don’t carry through</text>
+
+  <text class="s" x="245" y="420" text-anchor="middle">no</text>
+  <text class="s" x="495" y="420" text-anchor="middle">yes</text>
+  <text class="t" x="370" y="452" text-anchor="middle">an environment where agents do and check more
+    →</text>
+
+  <text class="s" x="106" y="119" text-anchor="end">yes</text>
+  <text class="s" x="106" y="309" text-anchor="end">no</text>
+  <text class="t" x="-210" y="62" text-anchor="middle" transform="rotate(-90)">a team that works
+    differently →</text>
+</svg>

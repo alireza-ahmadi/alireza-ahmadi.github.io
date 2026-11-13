@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-labelledby="title">
+  <title id="title">a spectrum of checks, from correctness that agents can verify to strategy that people have to judge</title>
+  <style>
+    text { font-family: Inter, ui-sans-serif, -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #272527; }
+    .t { font-size: 15px; font-weight: 600; }
+    .s { font-size: 13px; fill: #6c6b6f; }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#d0d0d1" />
+      <stop offset="1" stop-color="#dc143c" />
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4f4e50" />
+    </marker>
+  </defs>
+  <rect width="640" height="280" fill="#fff" />
+
+  <text class="t" x="40" y="46">agents can check</text>
+  <text class="t" x="600" y="46" text-anchor="end" style="fill:#dc143c">people have to judge</text>
+
+  <rect x="40" y="66" width="560" height="12" rx="6" fill="url(#g)" />
+  <circle cx="110" cy="72" r="9" fill="#fff" stroke="#272527" stroke-width="2.5" />
+  <circle cx="250" cy="72" r="9" fill="#fff" stroke="#272527" stroke-width="2.5" />
+  <circle cx="390" cy="72" r="9" fill="#fff" stroke="#272527" stroke-width="2.5" />
+  <circle cx="530" cy="72" r="9" fill="#dc143c" stroke="#272527" stroke-width="2.5" />
+
+  <text class="t" x="110" y="120" text-anchor="middle">correctness</text>
+  <text class="s" x="110" y="142" text-anchor="middle">math is right,</text>
+  <text class="s" x="110" y="160" text-anchor="middle">data stays private</text>
+
+  <text class="t" x="250" y="120" text-anchor="middle">consistency</text>
+  <text class="s" x="250" y="142" text-anchor="middle">matches the design</text>
+  <text class="s" x="250" y="160" text-anchor="middle">system and patterns</text>
+
+  <text class="t" x="390" y="120" text-anchor="middle">coherence</text>
+  <text class="s" x="390" y="142" text-anchor="middle">fits with the rest</text>
+  <text class="s" x="390" y="160" text-anchor="middle">of the product</text>
+
+  <text class="t" x="530" y="120" text-anchor="middle">strategy</text>
+  <text class="s" x="530" y="142" text-anchor="middle">reflects your</text>
+  <text class="s" x="530" y="160" text-anchor="middle">priorities</text>
+
+  <line x1="520" y1="205" x2="120" y2="205" stroke="#4f4e50" stroke-width="2" marker-end="url(#arrow)" />
+  <text class="s" x="320" y="238" text-anchor="middle">make more of the work verifiable, and agents can own more of it.</text>
+  <text class="s" x="320" y="257" text-anchor="middle">the right end stays with people.</text>
+</svg>
