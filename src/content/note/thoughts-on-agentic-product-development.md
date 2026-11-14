@@ -5,6 +5,12 @@ publishDate: 2026-11-14
 isDraft: false
 ---
 
+### tl;dr
+
+agents make building much cheaper, but faster building alone doesn’t make a better product. we need to organize the whole lifecycle around **intentkeeping**: continually checking that what we build serves its purpose, and changing course when the evidence says otherwise. humans and agents share this work, with humans owning priorities and the final judgment. this requires both **an environment where agents can work and check results independently** and **a team empowered to steer them**. the goal is to solve more customer problems and build a better business.
+
+---
+
 i was about to build a **software factory**. even if i ended up using someone else’s, i wanted to understand how one works from the inside. then i stopped, because my thinking about the problem wasn’t clear enough yet.
 
 it’s been almost five years since i got access to github copilot, and about a year since opus 4.5 became the first model i trusted with surgical changes in brownfield projects. since then, agents have written 99.999% of my code, and a few billion tokens later i’m convinced **the product development lifecycle has to change** if we want to leverage the full potential of **ai**.
@@ -174,6 +180,7 @@ after all, we’re not in the business of making software. **we’re in the busi
 
 <aside aria-label="ai disclosure" class="not-prose mt-8 rounded-xl border border-tundora-200 bg-tundora-50 p-4 text-sm text-tundora-600 space-y-1">
   <h2 class="font-semibold text-tundora-950">disclaimer</h2>
+  <p>tl;dr is agi generated.</p>
   <p>visuals have been implemented by ai.</p>
   <p>text has been proofread by ai.</p>
 </aside>
