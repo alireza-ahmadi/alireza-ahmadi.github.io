@@ -188,7 +188,7 @@ i saw [this post by thariq](https://x.com/trq212/status/2122438326431154210), an
 
 <aside aria-label="ai disclosure" class="not-prose mt-8 rounded-xl border border-tundora-200 bg-tundora-50 p-4 text-sm text-tundora-600 space-y-1">
   <h2 class="font-semibold text-tundora-950">disclaimer</h2>
-  <p>tl;dr is agi generated.</p>
+  <p>tl;dr is <a href="https://x.com/JensenHuang/status/2096700264569090384">agi</a> generated.</p>
   <p>visuals have been implemented by ai.</p>
   <p>text has been proofread by ai.</p>
 </aside>
