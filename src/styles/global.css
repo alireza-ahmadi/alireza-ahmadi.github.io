@@ -2,12 +2,12 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  --font-body: 'Inter Variable', sans-serif;
-  --font-body--font-feature-settings: 'ss01', 'ss02', 'ss07';
-  --font-body--font-variation-settings: 'opsz' 14;
-  --font-heading: 'Inter Variable', sans-serif;
-  --font-heading--font-feature-settings: 'ss01', 'ss02', 'ss07', 'cv10', 'cv11';
-  --font-heading--font-variation-settings: 'opsz' 32;
+  --font-body: 'Allo', sans-serif;
+  --font-body--font-feature-settings: 'ss01' 0, 'ss02' 1, 'ss03' 1, 'cv01' 0, 'cv02' 1, 'cv03' 1, 'cv04' 1, 'cv05' 0, 'tnum' 0, 'zero' 1, 'frac' 0, 'sups' 0, 'subs' 0, 'numr' 0, 'dnom' 0, 'case' 0, 'liga' 1, 'calt' 1, 'kern' 1;
+  --font-body--font-variation-settings: 'opsz' 14, 'ROND' 21;
+  --font-heading: 'Allo', sans-serif;
+  --font-heading--font-feature-settings: 'ss01' 0, 'ss02' 1, 'ss03' 1, 'cv01' 0, 'cv02' 1, 'cv03' 1, 'cv04' 1, 'cv05' 0, 'tnum' 0, 'zero' 1, 'frac' 0, 'sups' 0, 'subs' 0, 'numr' 0, 'dnom' 0, 'case' 0, 'liga' 1, 'calt' 1, 'kern' 1;
+  --font-heading--font-variation-settings: 'opsz' 32, 'ROND' 21;
 
   --color-tundora-50: #f5f5f6;
   --color-tundora-100: #e6e6e7;
