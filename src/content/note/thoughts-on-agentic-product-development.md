@@ -178,6 +178,14 @@ if i build a software factory, i want it to help a team solve more customer prob
 
 after all, we’re not in the business of making software. **we’re in the business of building a business**.
 
+### update
+
+i saw [this post by thariq](https://x.com/trq212/status/2122438326431154210), and i think he sums up my point well.
+
+<a class="not-prose my-6 block" href="https://x.com/trq212/status/2122438326431154210">
+  <img src="/images/intentkeeping/thariq-agent-workspace.png" width="1100" height="536" loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-tundora-200" alt="Thariq (@trq212): software factories feel like a temporary problem. the models will learn to build them for you. the more interesting question to me is how to build a workspace where agents can collaborate with you.">
+</a>
+
 <aside aria-label="ai disclosure" class="not-prose mt-8 rounded-xl border border-tundora-200 bg-tundora-50 p-4 text-sm text-tundora-600 space-y-1">
   <h2 class="font-semibold text-tundora-950">disclaimer</h2>
   <p>tl;dr is agi generated.</p>
