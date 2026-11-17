@@ -21,7 +21,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 
 const metaData = {
-  title: `${entry.data.title.toLowerCase()} | alireza ahmadi`,
+  title: `${entry.data.title} | alireza ahmadi`,
   ogImage: `https://alireza.es/opengraph/${entry.id}.png`,
   description: entry.data.shortDesc
     ? entry.data.shortDesc

@@ -19,11 +19,11 @@ most engineers i know have switched to agentic engineering, but there’s still 
 
 [writing is how i find the gaps in my thinking](https://www.paulgraham.com/words.html), so what you’re reading is my attempt to clear it up: to work out where ai can bring the largest gains across the product development lifecycle.
 
-i’ll start with a line from Eben Hewitt that i keep coming back to:
+i’ll start with a line from eben hewitt that i keep coming back to:
 
-> we architects have thought we were in the business of making software. But we're in the business of building a business.
+> we architects have thought we were in the business of making software. but we're in the business of building a business.
 
-— Eben Hewitt, _Technology Strategy Patterns_
+— eben hewitt, _technology strategy patterns_
 
 the goal is to solve customer problems, and building software is how we learned to solve some of them.
 
@@ -34,7 +34,7 @@ the process differed between companies, depending on the industry, the people, t
 1. **discovery:** understand the problem through interviews, feedback, data, and patterns we’ve seen elsewhere. _product managers, designers, and analysts usually lead this, with help from engineering_
 2. **planning:** decide what to change, how it should work, what result we expect, and how to release it. _product, design, and engineering work through the decisions_
 3. **building:** turn the proposed solution into part of the product. _engineers and designers do most of this work_
-4. **verification:** check that the result meets the requirements, works within the existing system, and addresses the problem. _engineering, design, product, and QA each check different parts_
+4. **verification:** check that the result meets the requirements, works within the existing system, and addresses the problem. _engineering, design, product, and qa each check different parts_
 5. **shipping:** get it to users and help them use it. _this can involve engineering, product, marketing, and customer support_
 6. **iteration:** use feedback and results to decide whether the solution worked. if it didn’t, return to discovery or planning and try again. _product and analytics usually own this, though it often gets skipped_
 7. **maintenance:** keep the solution useful as the business, users, and system change. this includes code, design, copy, and their relationships with the rest of the product. _often left to engineering, though it touches everyone_
@@ -183,7 +183,7 @@ after all, we’re not in the business of making software. **we’re in the busi
 i saw [this post by thariq](https://x.com/trq212/status/2122438326431154210), and i think he sums up my point well.
 
 <a class="not-prose my-6 block" href="https://x.com/trq212/status/2122438326431154210">
-  <img src="/images/intentkeeping/thariq-agent-workspace.png" width="1100" height="536" loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-tundora-200" alt="Thariq (@trq212): software factories feel like a temporary problem. the models will learn to build them for you. the more interesting question to me is how to build a workspace where agents can collaborate with you.">
+  <img src="/images/intentkeeping/thariq-agent-workspace.png" width="1100" height="536" loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-tundora-200" alt="thariq (@trq212): software factories feel like a temporary problem. the models will learn to build them for you. the more interesting question to me is how to build a workspace where agents can collaborate with you.">
 </a>
 
 <aside aria-label="ai disclosure" class="not-prose mt-8 rounded-xl border border-tundora-200 bg-tundora-50 p-4 text-sm text-tundora-600 space-y-1">

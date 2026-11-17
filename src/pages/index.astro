@@ -58,27 +58,27 @@ const notes = (
     <p
       class="text-normal font-normal font-body leading-relaxed sm:text-lg mb-4 text-balance"
     >
-      Hi, I'm a consultant with
+      hi, i'm a consultant with
 
-      <span class="font-medium">software engineering</span> background. I help companies
+      <span class="font-medium">software engineering</span> background. i help companies
       leverage the tech to achieve their primary objectives.
     </p>
     <div
       class="text-normal font-normal leading-relaxed sm:text-lg mb-14 flex flex-row gap-3 sm:gap-4"
     >
-      <IntroLink href="https://x.com/alireza94">X.com</IntroLink>
+      <IntroLink href="https://x.com/alireza94">x.com</IntroLink>
       <IntroLink href="https://www.linkedin.com/in/alirezaahmadi/"
-        >LinkedIn</IntroLink
+        >linkedin</IntroLink
       >
-      <IntroLink href="https://github.com/alireza-ahmadi">GitHub</IntroLink>
-      <IntroLink href="mailto:me@alireza.es">Mail</IntroLink>
+      <IntroLink href="https://github.com/alireza-ahmadi">github</IntroLink>
+      <IntroLink href="mailto:me@alireza.es">mail</IntroLink>
     </div>
   </section>
   {
     notes.length > 0 && (
       <section>
         <h2 class="font-semibold text-2xl! mb-2 sm:text-lg font-heading">
-          Notes
+          notes
         </h2>
         <ul class="font-body">
           {notes.map((note) => (
@@ -94,7 +94,7 @@ const notes = (
               <div class="flex flex-row justify-stretch items-center gap-3 sm:gap-4 w-full">
                 {/* <span class="after:border-bay-of-many-950/30 after:border-t-2 relative after:absolute after:w-full after:left-0 after:top-1/2 after:box-border after:-translate-y-1/2 h-1 after:border-dashed grow block" /> */}
                 <span class="grow-0 shrink-0 text-sm font-semibold flex items-center gap-1">
-                  {format(note.data.publishDate, 'yyyy-MMM-dd')}
+                  {format(note.data.publishDate, 'yyyy-MMM-dd').toLowerCase()}
                   {differenceInWeeks(new Date(), note.data.publishDate) <=
                     4 && <RecentlyPublished date={note.data.publishDate} />}
                 </span>

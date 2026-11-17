@@ -6,6 +6,15 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://alireza.es',
   integrations: [sitemap()],
+  markdown: {
+    remarkRehype: {
+      footnoteLabel: 'footnotes',
+      footnoteBackLabel: (referenceIndex, rereferenceIndex) => {
+        const suffix = rereferenceIndex > 1 ? `-${rereferenceIndex}` : '';
+        return `back to reference ${referenceIndex + 1}${suffix}`;
+      },
+    },
+  },
   vite: {
     plugins: [tailwindCss()],
   },

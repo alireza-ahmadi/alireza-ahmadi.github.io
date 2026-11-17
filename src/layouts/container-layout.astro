@@ -83,7 +83,7 @@ const { isInternalPage = false } = Astro.props;
   </head>
 
   <body
-    class="text-tundora-950 bg-white selection:bg-crimson-900 selection:text-crimson-200 text-body lowercase min-h-screen"
+    class="text-tundora-950 bg-white selection:bg-crimson-900 selection:text-crimson-200 text-body min-h-screen"
   >
     <main
       transition:animate="fade"
@@ -111,7 +111,7 @@ const { isInternalPage = false } = Astro.props;
             transition:name="back-to-homepage"
             hidden={!isInternalPage}
             class="bg-white text-crimson-700 border border-white text-base font-bold pl-0 pr-2 py-1.5 rounded-xl"
-            >{'<-'} Home</span
+            >{'<-'} home</span
           >
           {
             !isInternalPage && (
@@ -127,13 +127,13 @@ const { isInternalPage = false } = Astro.props;
               </span>
             )
           }
-          <span transition:name="logo">Alireza Ahmadi</span>
+          <span transition:name="logo">alireza ahmadi</span>
         </h1>
       </a>
       <slot />
       <footer>
         <p class="text-sm text-tundora-950 mt-16 py-8">
-          &copy; {new Date().getFullYear()} Some rights reserved.
+          &copy; {new Date().getFullYear()} some rights reserved.
         </p>
       </footer>
     </main>

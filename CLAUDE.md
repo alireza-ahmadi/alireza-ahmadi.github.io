@@ -26,7 +26,7 @@ personal website built with astro 5, tailwind v4, typescript.
 notes use frontmatter: `title`, `publishDate`, `isDraft`, `shortDesc` (optional)
 
 ### styling
-tailwind v4 via vite plugin. custom colors (tundora-*, crimson-*) and squircle border-radius overrides in global.css. all text is lowercase by default.
+tailwind v4 via vite plugin. custom colors (tundora-*, crimson-*) and squircle border-radius overrides in global.css. letter case comes from the source text.
 
 ### routing
 - `/` - homepage
