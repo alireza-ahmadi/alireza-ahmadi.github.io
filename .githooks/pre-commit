@@ -1,0 +1,3 @@
+#!/bin/sh
+git diff --cached --quiet -- 'src/content/note/*.md' 'src/content/note/*.mdx' ||
+  exec node scripts/og.mjs --staged
