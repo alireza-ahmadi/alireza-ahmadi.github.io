@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import { SEO } from 'astro-seo';
+import ContainerLayout from '../../layouts/container-layout.astro';
+import { getRecipes } from '../../lib/recipes';
+
+const recipes = await getRecipes();
+const title = 'recipes | alireza ahmadi';
+const intro = 'i cook from time to time,';
+const amounts = 'i don’t always measure things, so take the amounts as a rough guide.';
+---
+
+<ContainerLayout section="recipes">
+  <SEO
+    slot="head"
+    title={title}
+    description={`${intro} just for fun. ${amounts}`}
+    openGraph={{
+      basic: {
+        title,
+        type: 'website',
+        image: new URL('/avatar-chef.webp', Astro.site).href,
+        url: new URL('/recipes/', Astro.site).href,
+      },
+    }}
+  />
+  <p class="leading-relaxed sm:text-lg mb-9 sm:mb-12 text-pretty">
+    {intro} <span class="relative whitespace-nowrap">just for fun<svg
+      aria-hidden="true"
+      class="absolute -bottom-[.33em] -left-[4%] w-[108%] h-[.48em]"
+      viewBox="0 0 96 10"
+      preserveAspectRatio="none"
+      fill="none"
+      stroke="#e56521"
+      stroke-width="2.3"
+      stroke-linecap="round"
+    >
+      <path d="M2 6q37-7 91-2M17 8q35-4 58-2" />
+    </svg></span>. <span class="sm:block">{amounts}</span>
+  </p>
+  <ul class="grid grid-cols-2 md:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-7 sm:gap-y-10">
+    {
+      recipes.map(({ id, data }, index) => {
+        const cover = data.photos[0];
+        return (
+          <li>
+            <a
+              href={`/recipes/${id}/`}
+              data-recipe
+              class="block hover:text-crimson-700 focus-visible:text-crimson-700 motion-safe:transition-colors"
+              data-astro-prefetch
+            >
+              {cover && (
+                <Image
+                  src={cover.src}
+                  alt=""
+                  widths={[224, 320, 400, 528, 640, 800, 960]}
+                  sizes="(min-width: 1024px) 310px, (min-width: 768px) calc((100vw - 6rem) / 3), (min-width: 640px) calc(50vw - 2.25rem), calc(50vw - 2rem)"
+                  priority={index === 0}
+                  class="w-full h-auto mb-2.5 sm:mb-3 rounded-xl bg-tundora-50"
+                />
+              )}
+              <h2 class="font-medium sm:text-lg leading-snug text-pretty">
+                {data.title}
+              </h2>
+              {data.isDraft && <span class="text-sm text-crimson-700">draft</span>}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</ContainerLayout>
+
+<style>
+  a[data-selected] img {
+    view-transition-name: recipe-photo;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    li {
+      --tilt: -1.5deg;
+    }
+
+    li:nth-child(even) {
+      --tilt: 1.5deg;
+    }
+
+    a img {
+      transition: transform 250ms cubic-bezier(.2, 1.4, .35, 1);
+    }
+
+    a:is(:hover, :focus-visible) img {
+      transform: translateY(-4px) rotate(var(--tilt));
+    }
+  }
+</style>

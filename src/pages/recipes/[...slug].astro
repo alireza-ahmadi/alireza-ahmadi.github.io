@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import { SEO } from 'astro-seo';
+import Ingredients from '../../components/ingredients.astro';
+import RecipeChat from '../../components/recipe-chat.astro';
+import ContainerLayout from '../../layouts/container-layout.astro';
+import { getRecipes } from '../../lib/recipes';
+
+interface Props {
+  entry: CollectionEntry<'recipe'>;
+}
+
+export async function getStaticPaths() {
+  const recipes = await getRecipes();
+  return recipes.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { id, data } = entry;
+const { Content } = await render(entry);
+const [cover, ...photos] = data.photos;
+const title = `${data.title} | alireza ahmadi`;
+const url = new URL(`/recipes/${id}/`, Astro.site).href;
+const imagePath = data.isDraft
+  ? cover?.src.src ?? '/avatar-chef.webp'
+  : `/opengraph/recipes/${id}.webp`;
+const image = new URL(imagePath, Astro.site).href;
+---
+
+<ContainerLayout isInternalPage section="recipes">
+  <SEO
+    slot="head"
+    title={title}
+    canonical={url}
+    noindex={data.isDraft}
+    description={data.title}
+    openGraph={{
+      basic: {
+        title,
+        type: 'article',
+        image,
+        url,
+      },
+      image: data.isDraft ? undefined : {
+        type: 'image/webp',
+        width: 1200,
+        height: 630,
+        alt: data.title,
+      },
+    }}
+    twitter={{ creator: '@alireza94', card: 'summary_large_image', image, imageAlt: data.title }}
+  />
+  <article class="mt-10 space-y-8">
+    <header>
+      {data.isDraft && <p class="text-crimson-700">draft</p>}
+      <h2 class="font-semibold font-heading text-4xl text-balance">
+        {data.title}
+      </h2>
+    </header>
+    {
+      cover && (
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          widths={[400, 600, 800, 1080, 1600]}
+          sizes="(min-width: 640px) 528px, calc(100vw - 3rem)"
+          priority
+          transition:name="recipe-photo"
+          class="w-full h-auto rounded-xl"
+        />
+      )
+    }
+    <Ingredients ingredients={data.ingredients} />
+    <section aria-labelledby="method">
+      <h3 id="method" class="font-heading text-2xl font-semibold mb-3">how to make it</h3>
+      <div class="prose text-tundora-950 font-[450] prose-li:marker:text-crimson-700 prose-li:marker:font-semibold">
+        <Content />
+      </div>
+    </section>
+    {
+      photos.map(({ src, alt }) => (
+        <Image
+          src={src}
+          alt={alt}
+          widths={[400, 600, 800, 1080, 1600]}
+          sizes="(min-width: 640px) 528px, calc(100vw - 3rem)"
+          class="w-full h-auto rounded-xl"
+        />
+      ))
+    }
+    <RecipeChat url={url} />
+  </article>
+</ContainerLayout>

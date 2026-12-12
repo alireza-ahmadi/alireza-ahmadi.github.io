@@ -1,15 +1,18 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import ProfileSwitcher from '../components/profile-switcher.astro';
 import '../styles/global.css';
 
 interface Props {
   isInternalPage?: boolean;
+  section?: 'home' | 'recipes';
 }
 
-const { isInternalPage = false } = Astro.props;
+const { isInternalPage = false, section = 'home' } = Astro.props;
+const recipeBackground = '#fff1db';
 ---
 
-<html lang="en">
+<html lang="en" style={{ '--page-background': section === 'recipes' ? recipeBackground : 'white' }}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" />
@@ -18,6 +21,21 @@ const { isInternalPage = false } = Astro.props;
       content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0"
     />
     <ClientRouter />
+    <script>
+      function selectRecipe(page: Document, url: URL) {
+        const path = url.pathname.replace(/\/?$/, '/');
+        for (const card of page.querySelectorAll('a[data-recipe]')) {
+          card.toggleAttribute('data-selected', card.getAttribute('href') === path);
+        }
+      }
+
+      document.addEventListener('astro:before-preparation', ({ to }) => {
+        selectRecipe(document, to);
+      });
+      document.addEventListener('astro:before-swap', ({ newDocument, from }) => {
+        selectRecipe(newDocument, from);
+      });
+    </script>
     <meta name="generator" content={Astro.generator} />
     <!-- preload the web font -->
     <link
@@ -68,7 +86,7 @@ const { isInternalPage = false } = Astro.props;
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#ecf4f4" />
+    <meta name="theme-color" content={section === 'recipes' ? recipeBackground : '#ecf4f4'} />
     <!-- load allo font family -->
     <style is:global>
       @font-face {
@@ -83,53 +101,35 @@ const { isInternalPage = false } = Astro.props;
   </head>
 
   <body
-    class="text-tundora-950 bg-white selection:bg-crimson-900 selection:text-crimson-200 text-body min-h-screen"
+    class="text-tundora-950 bg-(--page-background) selection:bg-crimson-900 selection:text-crimson-200 text-body min-h-screen"
+    data-section={section}
   >
     <main
-      transition:animate="fade"
-      class="font-body w-full box-border p-6 sm:max-w-xl md:py-16 antialiased mx-auto"
+      class:list={[
+        'font-body w-full box-border bg-inherit p-6 md:py-16 antialiased mx-auto',
+        section === 'recipes' && !isInternalPage ? 'max-w-5xl' : 'sm:max-w-xl',
+      ]}
     >
-      <a
-        href="/"
-        class:list={[
-          'group transform block active:-translate-x-6 transition-all origin-left relative',
-          {
-            'hover:-translate-x-3': isInternalPage,
-          },
-        ]}
-      >
-        <h1
-          class:list={[
-            'font-medium mb-4 font-heading flex items-center gap-3 select-none',
-            {
-              'text-3xl': !isInternalPage,
-              'text-2xl': isInternalPage,
-            },
-          ]}
-        >
-          <span
-            transition:name="back-to-homepage"
-            hidden={!isInternalPage}
-            class="bg-white text-crimson-700 border border-white text-base font-bold pl-0 pr-2 py-1.5 rounded-xl"
-            >{'<-'} home</span
+      {
+        isInternalPage ? (
+          <a
+            href={section === 'recipes' ? '/recipes/' : '/'}
+            class="block motion-safe:hover:-translate-x-2 motion-safe:active:-translate-x-3 motion-safe:transition-transform"
           >
-          {
-            !isInternalPage && (
+            <h1 class="font-medium mb-4 font-heading flex items-center gap-3 select-none text-2xl">
               <span
-                transition:name="avatar"
-                class="relative size-10 rounded-xl overflow-hidden shrink-0 shadow-sm"
+                transition:name="back-to-homepage"
+                class="text-crimson-700 text-base font-bold pr-2 py-1.5 shrink-0"
               >
-                <img
-                  src="/avatar-human.jpeg"
-                  alt=""
-                  class="w-full h-full object-cover"
-                />
+                {'<-'} {section}
               </span>
-            )
-          }
-          <span transition:name="logo">alireza ahmadi</span>
-        </h1>
-      </a>
+              <span transition:name={section === 'home' ? 'logo' : 'recipe-author'}>alireza ahmadi</span>
+            </h1>
+          </a>
+        ) : (
+          <ProfileSwitcher section={section} />
+        )
+      }
       <slot />
       <footer>
         <p class="text-sm text-tundora-950 mt-16 py-8">

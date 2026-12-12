@@ -1,0 +1,39 @@
+---
+interface Props {
+  url: string;
+}
+
+const prompt = encodeURIComponent(`Help me make this recipe.\n\n${Astro.props.url}`);
+const chats = [
+  { name: 'ChatGPT', href: `https://chatgpt.com/?q=${prompt}` },
+  { name: 'Claude', href: `https://claude.ai/new?q=${prompt}` },
+];
+---
+
+<section aria-label="ask about this recipe" class="flex flex-wrap gap-2 sm:gap-3">
+  {
+    chats.map(({ name, href }) => (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-tundora-950/5 hover:bg-tundora-950/10 hover:text-crimson-700 min-h-11 px-3 sm:px-4 py-2.5 font-medium max-[360px]:text-sm"
+      >
+        ask {name}
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 13 13 3M4 3h9v9" />
+        </svg>
+      </a>
+    ))
+  }
+</section>

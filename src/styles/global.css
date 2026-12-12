@@ -40,6 +40,18 @@
 }
 
 @layer base {
+  body[data-section='recipes'] {
+    --color-tundora-50: #fff7e9;
+    --color-tundora-100: #e8d1b1;
+    --color-tundora-200: #d9bea1;
+    --color-tundora-500: #846345;
+    --color-tundora-600: #725136;
+    --color-tundora-950: #382619;
+    --color-crimson-200: #ffe8c8;
+    --color-crimson-700: #af3916;
+    --color-crimson-900: #792f17;
+  }
+
 	* {
 		@apply antialiased;
 	}
@@ -126,4 +138,54 @@
 			}
 		}
 	}
+}
+
+body[data-section='recipes'] .prose {
+  --tw-prose-headings: var(--color-tundora-950);
+  --tw-prose-bold: var(--color-tundora-950);
+  --tw-prose-links: var(--color-crimson-700);
+  --tw-prose-hr: var(--color-tundora-100);
+  --tw-prose-quote-borders: var(--color-tundora-200);
+}
+
+/* keep the dimmed page in one snapshot while the selected profile moves */
+main:has(#profile-switcher[open]) :is(summary, section) [data-astro-transition-scope] {
+  view-transition-name: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition {
+    background-color: var(--page-background);
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 360ms;
+    animation-timing-function: cubic-bezier(.22, .8, .25, 1);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-old(*):only-child {
+    animation: page-fade 130ms ease-out reverse both;
+  }
+
+  ::view-transition-new(root),
+  ::view-transition-new(*):only-child {
+    animation: page-fade 220ms ease-out 90ms both;
+  }
+
+  ::view-transition-group(recipe-photo) {
+    z-index: 1;
+    animation-duration: 400ms;
+  }
+
+  ::view-transition-old(recipe-photo),
+  ::view-transition-new(recipe-photo) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @keyframes page-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }

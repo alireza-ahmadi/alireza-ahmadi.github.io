@@ -1,0 +1,186 @@
+---
+interface Props {
+  section: 'home' | 'recipes';
+}
+
+const home = { title: 'alireza ahmadi', image: '/avatar-human.jpeg', href: '/', name: 'logo' };
+const recipes = { title: 'alireza’s recipes', image: '/avatar-chef.webp', href: '/recipes/', name: 'recipes' };
+const [current, other] = Astro.props.section === 'home' ? [home, recipes] : [recipes, home];
+const row = 'p-2.5 sm:p-3 rounded-xl cursor-pointer select-none font-heading font-medium text-3xl max-[370px]:text-2xl hover:bg-tundora-50';
+---
+
+<nav aria-label="site sections" class="relative h-10 mb-4">
+  <details
+    id="profile-switcher"
+    class="group absolute z-10 -top-4 -left-4 sm:-top-5 sm:-left-5 p-1.5 sm:p-2 rounded-2xl open:bg-white"
+  >
+    <summary aria-current="page" class={row}>
+      <h1 class="flex items-center gap-3">
+        <span class="relative shrink-0" transition:name={`avatar-${current.name}`}>
+          <img
+            src={current.image}
+            alt=""
+            width="40"
+            height="40"
+            class="rounded-xl shadow-sm"
+          />
+          {current === recipes && (
+            <svg
+              aria-hidden="true"
+              class="absolute -top-3 -left-3 size-5 group-open:hidden"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="#e56521"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            >
+              <path d="M7 14 2 13m9-4L6 4m11 2 1-4" />
+            </svg>
+          )}
+        </span>
+        <span transition:name={current.name}>{current.title}</span>
+        <span class="sr-only">switch between home and recipes</span>
+        <svg
+          class="size-5 text-tundora-500 group-open:hidden"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 7 4-4 4 4m-8 6 4 4 4-4" />
+        </svg>
+        <span class="indicator hidden group-open:block" aria-hidden="true"></span>
+      </h1>
+    </summary>
+    <a href={other.href} class:list={[row, 'flex items-center gap-3']}>
+      <img
+        transition:name={`avatar-${other.name}`}
+        src={other.image}
+        alt=""
+        width="40"
+        height="40"
+        class="shrink-0 rounded-xl shadow-sm"
+      />
+      <span transition:name={other.name}>{other.title}</span>
+      <span class="indicator" aria-hidden="true"></span>
+    </a>
+  </details>
+</nav>
+
+<style>
+  nav::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    background: rgb(31 24 20 / 20%);
+    backdrop-filter: blur(5px);
+  }
+
+  nav:has(details[open])::before {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  details[open] {
+    width: min(23.5rem, 100% + 2rem);
+    box-shadow: 0 6px 16px #2725270a, 0 20px 52px #2725271a;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .indicator {
+    margin-inline: auto 0.625rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--color-tundora-200);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  summary .indicator {
+    color: var(--color-crimson-700);
+    border-color: currentColor;
+    background: radial-gradient(circle, currentColor 42%, transparent 47%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    nav::before {
+      transition: opacity 160ms ease, visibility 160ms;
+    }
+
+    details[open] a {
+      animation: reveal 200ms cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .indicator {
+      animation: pop 220ms cubic-bezier(.2, 1.5, .35, 1);
+    }
+
+    summary, a {
+      transition: background-color 150ms;
+    }
+
+    a img {
+      transition: transform 240ms cubic-bezier(.2, 1.7, .35, 1);
+    }
+
+    a:is(:hover, :focus-visible) img {
+      transform: rotate(-8deg) scale(1.08);
+    }
+  }
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(-6px); }
+  }
+
+  @keyframes pop {
+    from { transform: scale(.55); }
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const menu = document.querySelector<HTMLDetailsElement>('#profile-switcher');
+    if (!menu) return;
+
+    menu.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') menu.open = true;
+    });
+    menu.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse') menu.open = false;
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) {
+        menu.open = false;
+      }
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    const menu = document.querySelector<HTMLDetailsElement>('#profile-switcher[open]');
+    if (menu && !menu.contains(event.target as Node)) menu.open = false;
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const menu = document.querySelector<HTMLDetailsElement>('#profile-switcher[open]');
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

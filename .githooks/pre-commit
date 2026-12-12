@@ -1,3 +1,3 @@
 #!/bin/sh
-git diff --cached --quiet -- 'src/content/note/*.md' 'src/content/note/*.mdx' ||
+git diff --cached --quiet -- 'src/content/note/*.md' 'src/content/note/*.mdx' 'src/content/recipe/*.md' 'src/content/recipe/*.webp' ||
   exec node scripts/og.mjs --staged

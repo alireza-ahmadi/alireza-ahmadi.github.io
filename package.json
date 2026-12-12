@@ -8,6 +8,7 @@
     "start": "astro dev",
     "build": "astro build",
     "og": "node scripts/og.mjs",
+    "recipe-photo": "node scripts/recipe-photo.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@takumi-rs/core": "^2.22.1",
-    "github-slugger": "^2.0.0"
+    "github-slugger": "^2.0.0",
+    "sharp": "^0.35.6"
   }
 }
