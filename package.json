@@ -11,12 +11,21 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.2",
-    "@tailwindcss/typography": "^0.5.19",
-    "@tailwindcss/vite": "^4.1.18",
-    "astro": "^6.1.5",
-    "astro-seo": "^1.1.0",
-    "date-fns": "^4.1.0",
-    "tailwindcss": "^4.1.18"
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/sitemap": "^3.7.7",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "astro-seo": "^1.2.0",
+    "date-fns": "^4.4.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser@6.0.10": "^6.1.6"
+    },
+    "svgo@4.1.0": {
+      "css-what": "^8.1.0"
+    }
   }
 }

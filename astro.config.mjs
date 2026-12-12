@@ -1,19 +1,24 @@
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import tailwindCss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://alireza.es',
+  compressHTML: true,
   integrations: [sitemap()],
   markdown: {
-    remarkRehype: {
-      footnoteLabel: 'footnotes',
-      footnoteBackLabel: (referenceIndex, rereferenceIndex) => {
-        const suffix = rereferenceIndex > 1 ? `-${rereferenceIndex}` : '';
-        return `back to reference ${referenceIndex + 1}${suffix}`;
+    processor: satteri({
+      features: {
+        gfm: {
+          footnotes: {
+            label: 'footnotes',
+            backLabel: 'back to reference {reference}',
+          },
+        },
       },
-    },
+    }),
   },
   vite: {
     plugins: [tailwindCss()],
