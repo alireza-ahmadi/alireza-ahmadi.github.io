@@ -64,5 +64,8 @@ ingredients:
    if you want it creamier, use something like jif, which has stabilizers. natural peanut butter can make it slightly grainy, but taste-wise it doesn’t make much of a difference.
 
 7. use about 1½–2 cups of broth, depending on how soupy you like your noodles. bring it to a boil and cook the egg noodles in it according to the instructions on the package.
-8. stir about a ladleful of the hot broth into the peanut butter mixture to loosen it up. add the noodles and the rest of the broth to the bowl and mix.
+
+   if you have time, you can cook the noodles in a separate pot of water instead, then drain them. it’s a little better that way, but the difference isn’t that noticeable.
+
+8. stir about a ladleful of the hot broth into the peanut butter mixture to loosen it up. add the noodles to the bowl, pour the rest of the broth over them and mix.
 9. peel the egg and cut it in half. top the noodles with the carrot ribbons, finely diced chili pepper, the egg and some toasted sesame seeds.
